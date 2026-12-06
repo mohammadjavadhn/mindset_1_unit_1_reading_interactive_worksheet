@@ -1,0 +1,3453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindset 1 – Unit 1 Reading: How Our Sweet Tooth Is Hurting Us</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-tip: #eef2ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --highlight-yellow: #fef08a;
+      --speak-bg: #dbeafe;
+      --speak-border: #3b82f6;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-tip: #1e1b4b;
+      --border: #334155;
+      --border-strong: #475569;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.22);
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.2);
+      --success: #4ade80;
+      --success-bg: rgba(22, 163, 74, 0.2);
+      --success-border: rgba(74, 222, 128, 0.45);
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.2);
+      --danger-border: rgba(248, 113, 113, 0.45);
+      --warning: #fbbf24;
+      --warning-bg: rgba(217, 119, 6, 0.22);
+      --warning-border: rgba(251, 191, 36, 0.45);
+      --highlight-yellow: rgba(250, 204, 21, 0.32);
+      --speak-bg: rgba(59, 130, 246, 0.25);
+      --speak-border: #60a5fa;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Copy/Paste Guard for passage & prompts only */
+    .no-copy {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* ==========================================================================
+       IN-APP BROWSER BANNER
+       ========================================================================== */
+    .inapp-banner {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-bottom: 1px solid var(--warning-border);
+      padding: 0.6rem 1rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .inapp-dismiss {
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+      background: rgba(180, 83, 9, 0.16);
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
+       STICKY HEADER & NAVIGATION
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .name-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-full);
+      padding: 0.28rem 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    .name-pill input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 130px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .icon-btn {
+      padding: 0.4rem 0.72rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--border);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: var(--radius-full);
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Exercise Switcher Pills */
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding-bottom: 0.15rem;
+      scrollbar-width: thin;
+    }
+
+    .nav-pill {
+      padding: 0.34rem 0.7rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-pill.completed:not(.active) {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & CARDS
+       ========================================================================== */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ex-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ex-badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    [data-theme="dark"] .ex-badge {
+      color: #a5b4fc;
+    }
+
+    .ex-title {
+      margin: 0 0 0.25rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .ex-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .tip-box {
+      background: var(--bg-tip);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .tip-box strong {
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.58rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.72rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .ex-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.35rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .ex-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       QUESTIONS & FEEDBACK
+       ========================================================================== */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .q-item {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .q-item.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .q-item.incorrect {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .q-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .q-feedback {
+      margin-top: 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .q-feedback.ok {
+      color: var(--success);
+    }
+
+    .q-feedback.bad {
+      color: var(--danger);
+    }
+
+    .option-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+
+    .opt-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .opt-btn.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       WORD BANK & DROP SLOTS (EX 3, 4, 5, 8, 10)
+       ========================================================================== */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.85rem;
+      background: var(--bg-tip);
+      border: 1.5px dashed var(--primary);
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+
+    .bank-chip {
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    [data-theme="dark"] .bank-chip {
+      color: #a5b4fc;
+    }
+
+    .bank-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bank-chip.used {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .slot-btn {
+      display: inline-flex;
+      align-items: center;
+      min-width: 150px;
+      min-height: 36px;
+      padding: 0.32rem 0.78rem;
+      margin-top: 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .slot-btn.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .slot-btn.filled {
+      color: #c7d2fe;
+    }
+
+    .slot-btn.example-slot {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      cursor: default;
+    }
+
+    /* ==========================================================================
+       EXERCISE 6: CLICKABLE KEYWORDS
+       ========================================================================== */
+    .kw-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.28rem;
+      margin-top: 0.4rem;
+    }
+
+    .kw-word {
+      padding: 0.24rem 0.48rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: var(--bg-surface);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.12s ease;
+    }
+
+    .kw-word:hover {
+      border-color: var(--primary);
+    }
+
+    .kw-word.selected {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .kw-word.kw-correct {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .kw-word.kw-wrong {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .kw-counter {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       SPLIT SCREEN & READING PASSAGE (EX 2 & EX 9)
+       ========================================================================== */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .passage-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 901px) {
+      .passage-panel.sticky-desktop {
+        position: sticky;
+        top: 132px;
+        max-height: calc(100vh - 155px);
+      }
+    }
+
+    .passage-toolbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .tool-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .voice-select {
+      max-width: 175px;
+      padding: 0.26rem 0.45rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .quality-badge {
+      padding: 0.16rem 0.45rem;
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .timer-pill {
+      padding: 0.24rem 0.58rem;
+      border-radius: 6px;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wpm-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .scratchpad-box {
+      padding: 0.65rem 0.8rem;
+      background: var(--bg-tip);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .scratchpad-box textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.84rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    .passage-body {
+      padding: 1rem 1.15rem;
+      overflow-y: auto;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .passage-body.relaxed {
+      line-height: 2.05;
+    }
+
+    .passage-title {
+      margin: 0 0 0.75rem;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .passage-title {
+      color: #a5b4fc;
+    }
+
+    .passage-p {
+      margin: 0 0 0.95rem;
+    }
+
+    .passage-sent {
+      border-radius: 4px;
+      padding: 0.06rem 0.12rem;
+      transition: background 0.2s ease;
+    }
+
+    .highlighter-on .passage-sent {
+      cursor: pointer;
+    }
+
+    .passage-sent.hl-yellow {
+      background: var(--highlight-yellow);
+    }
+
+    .passage-sent.speaking {
+      background: var(--speak-bg);
+      outline: 2px solid var(--speak-border);
+    }
+
+    .passage-sent.evidence-flash {
+      animation: evidencePulse 1.6s ease 2;
+    }
+
+    @keyframes evidencePulse {
+      0%, 100% { background: var(--success-bg); }
+      50% { background: var(--highlight-yellow); }
+    }
+
+    .vocab-term {
+      border-bottom: 2px dotted var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+      color: inherit;
+    }
+
+    .vocab-term:hover {
+      background: var(--accent-soft);
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       EXERCISE 9 INPUTS, HINTS, FLAGS, PARAPHRASE LINKER
+       ========================================================================== */
+    .ex9-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.8rem;
+    }
+
+    .flag-btn {
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .flag-pill {
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .short-input {
+      width: 100%;
+      max-width: 280px;
+      margin-top: 0.55rem;
+      padding: 0.52rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .short-input:focus {
+      border-color: var(--primary);
+    }
+
+    .word-warn {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--danger);
+    }
+
+    .hint-box {
+      margin-top: 0.5rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .paraphrase-badge {
+      display: inline-block;
+      margin-top: 0.3rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      background: var(--bg-tip);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       MOBILE PEEK PASSAGE FAB & DRAWER
+       ========================================================================== */
+    .peek-fab {
+      display: none;
+      position: fixed;
+      bottom: 1.2rem;
+      left: 1rem;
+      z-index: 60;
+      padding: 0.68rem 1.05rem;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    @media (max-width: 900px) {
+      .peek-fab.show {
+        display: inline-flex;
+      }
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .peek-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(94vw, 520px);
+      background: var(--bg-surface);
+      z-index: 85;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .peek-drawer.open {
+      transform: translateX(0);
+    }
+
+    .peek-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 800;
+    }
+
+    .peek-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.75rem;
+    }
+
+    /* ==========================================================================
+       VOCABULARY POPOVER & FLIP-CARD MODAL
+       ========================================================================== */
+    .vocab-popover {
+      position: fixed;
+      z-index: 95;
+      width: min(310px, 90vw);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 0.95rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .vocab-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .vocab-pop-word {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .vocab-pop-word {
+      color: #a5b4fc;
+    }
+
+    .vocab-pos {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .flashcard-stage {
+      perspective: 1000px;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 205px;
+      transition: transform 0.42s ease;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--primary);
+      background: var(--bg-subtle);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.65rem;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--bg-tip);
+      border-color: var(--accent);
+    }
+
+    .flashcard-word {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .flashcard-word {
+      color: #a5b4fc;
+    }
+
+    /* ==========================================================================
+       RESULTS TABLE & HERO
+       ========================================================================== */
+    .results-hero {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .results-hero h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.3rem;
+    }
+
+    .results-hero p {
+      margin: 0.2rem 0;
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .score-circle {
+      width: 104px;
+      height: 104px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.18);
+      border: 3px solid rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .score-circle .pct {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-circle .pts {
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.2rem;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .results-table th, .results-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .results-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .status-pill.done {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-pill.pending {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
+       PERSISTENT FOOTER & TOAST
+       ========================================================================== */
+    .app-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .tg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      background: #0088cc;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+
+    .tg-badge:hover {
+      filter: brightness(1.08);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1rem;
+      z-index: 120;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      .app-header, .ex-actions, .no-print, .peek-fab, .drawer-backdrop, .peek-drawer, .vocab-popover, .modal-backdrop, .inapp-banner, .toast {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- In-App Browser Notice Banner (only shown in Telegram/WhatsApp/Instagram/WebViews) -->
+  <div id="inAppBanner" class="inapp-banner hidden no-print" role="region" aria-label="In-app browser audio tip">
+    <span>🎧 Tip: Tap <strong>Open in Chrome / Safari</strong> for the best UK voice in Read Aloud.</span>
+    <button type="button" id="dismissInAppBtn" class="inapp-dismiss">Dismiss</button>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="brand-icon">M1</div>
+          <div>
+            <h1 class="brand-title">Mindset for IELTS 1 – Unit 1: Reading</h1>
+            <p class="brand-sub">How our sweet tooth is hurting us</p>
+          </div>
+        </div>
+        <div class="header-controls">
+          <label class="name-pill" title="Enter your name for the score report">
+            <span>👤</span>
+            <input type="text" id="studentNameInput" placeholder="Your Name..." autocomplete="name" />
+          </label>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Light / Dark Mode">🌙 Dark</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressLabel" class="progress-label">0 / 10 Checked</span>
+      </div>
+
+      <nav id="navPills" class="nav-pills" aria-label="Exercise navigation"></nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="mainContainer" class="main-container"></main>
+
+  <!-- Mobile Floating Peek Passage Button & Slide-Over Drawer -->
+  <button type="button" id="peekFab" class="peek-fab no-print" aria-label="Peek reading passage">
+    📖 Peek Passage
+  </button>
+  <div id="drawerBackdrop" class="drawer-backdrop no-print"></div>
+  <aside id="peekDrawer" class="peek-drawer no-print" aria-label="Reading passage drawer">
+    <div class="peek-drawer-head">
+      <span>📖 How our sweet tooth is hurting us</span>
+      <button type="button" id="closeDrawerBtn" class="btn btn-secondary btn-sm">✕ Close</button>
+    </div>
+    <div id="peekDrawerBody" class="peek-drawer-body"></div>
+  </aside>
+
+  <!-- Tap-to-Define Vocabulary Popover -->
+  <div id="vocabPopover" class="vocab-popover hidden no-print" role="dialog" aria-label="Vocabulary definition">
+    <div class="vocab-pop-head">
+      <span id="vpWord" class="vocab-pop-word"></span>
+      <button type="button" id="vpCloseBtn" class="btn btn-secondary btn-sm" style="padding:0.15rem 0.45rem;">✕</button>
+    </div>
+    <span id="vpPos" class="vocab-pos"></span>
+    <p id="vpDef" style="margin:0 0 0.65rem; font-size:0.86rem; color:var(--text-secondary);"></p>
+    <button type="button" id="vpSpeakBtn" class="btn btn-primary btn-sm">🇬🇧 Pronounce (UK)</button>
+  </div>
+
+  <!-- Unit 1 Vocabulary Flip-Cards Modal -->
+  <div id="vocabModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="vocabModalTitle">
+    <div class="modal-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <h3 id="vocabModalTitle" style="margin:0;">Unit 1 Vocabulary (14 Cards)</h3>
+        <span id="fcCounter" style="font-size:0.8rem; font-weight:800; color:var(--text-muted);">1 / 14</span>
+      </div>
+      <div class="flashcard-stage">
+        <div id="fcInner" class="flashcard-inner" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="flashcard-face">
+            <div id="fcWord" class="flashcard-word"></div>
+            <button type="button" id="fcSpeakBtn" class="btn btn-primary btn-sm">🇬🇧 Listen (UK)</button>
+            <span style="font-size:0.75rem; color:var(--text-muted);">Tap card to flip</span>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span id="fcPos" class="vocab-pos"></span>
+            <p id="fcDef" style="margin:0; font-size:0.92rem; color:var(--text-main);"></p>
+            <span style="font-size:0.75rem; color:var(--text-muted);">Tap card to flip back</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" id="fcPrevBtn" class="btn btn-secondary btn-sm">← Prev</button>
+          <button type="button" id="fcNextBtn" class="btn btn-secondary btn-sm">Next →</button>
+        </div>
+        <button type="button" id="fcCloseBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Footer -->
+  <footer class="app-footer">
+    <span><strong>By Teacher Hassani-Nejad</strong></span>
+    <a href="https://t.me/MohammadJavadH" target="_blank" rel="noopener noreferrer" class="tg-badge">
+      ✈️ @MohammadJavadH
+    </a>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. STATIC DATA: GLOSSARY, PASSAGE, AND ALL 10 EXERCISES
+         ====================================================================== */
+      const STORAGE_KEY = 'mindset1_u1_reading_v3';
+
+      const GLOSSARY = {
+        'consume': { word: 'consume', pos: 'verb', def: 'To eat or drink something (formal synonym for "eat" or "drink").' },
+        'annually': { word: 'annually', pos: 'adverb', def: 'Once every year; per year.' },
+        'roughly': { word: 'roughly', pos: 'adverb', def: 'Approximately; not exact, but close to a number.' },
+        'average': { word: 'average', pos: 'noun / adjective', def: 'A typical or usual amount found by adding values and dividing.' },
+        'recommended limit': { word: 'recommended limit', pos: 'noun phrase', def: 'The maximum safe amount suggested by health experts.' },
+        'advertisements': { word: 'advertisements', pos: 'noun (plural)', def: 'Commercials, posters, or notices designed to sell a product.' },
+        'energetic': { word: 'energetic', pos: 'adjective', def: 'Full of energy, enthusiasm, and physical strength.' },
+        'cereal': { word: 'cereal', pos: 'noun', def: 'A breakfast food made from grain, usually eaten with milk.' },
+        'nutritionists': { word: 'nutritionists', pos: 'noun (plural)', def: 'Experts who study food and give advice about healthy eating.' },
+        'manufacturers': { word: 'manufacturers', pos: 'noun (plural)', def: 'Companies or factories that make products to sell.' },
+        'dextran': { word: 'dextran', pos: 'noun', def: 'A type of complex sugar often listed on food labels instead of "sugar".' },
+        'tooth decay': { word: 'tooth decay', pos: 'noun phrase', def: 'Damage to a tooth caused by sugar and bacteria, leading to pain.' },
+        'concentrate': { word: 'concentrate', pos: 'verb', def: 'To focus all your attention on what you are doing or learning.' },
+        'diabetes': { word: 'diabetes', pos: 'noun', def: 'A serious medical condition where the body cannot control blood sugar levels.' }
+      };
+
+      const GLOSSARY_KEYS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
+
+      const PASSAGE_PARAGRAPHS = [
+        [
+          { id: 'p1s1', text: 'Over the last three centuries, the amount of sugar in the Western diet has continued to rise.' },
+          { id: 'p1s2', text: 'Back at the start of the 18th century, a typical English family consumed less than 2 kg of sugar per year.' },
+          { id: 'p1s3', text: 'By the end of that century, that amount had risen 400%.' },
+          { id: 'p1s4', text: 'Compare that to the 40 kg that people now consume annually in the USA.' },
+          { id: 'p1s5', text: 'In Germany, the second-most sugar-loving nation in the world, people eat roughly 103 grams on average per day.' },
+          { id: 'p1s6', text: 'In the Netherlands, the country with the third-biggest sweet tooth, people eat 102.5 grams.' },
+          { id: 'p1s7', text: 'Of course, there are some countries in the world where sweet food is less popular: in India, people eat only about 5 grams per day on average; in Indonesia, it’s 14.5 grams; and in China, it’s just under 16 grams.' },
+          { id: 'p1s8', text: 'If you’re not sure what 40 kg looks like, it means that the average person in the USA now eats approximately 22 teaspoons of sugar a day.' },
+          { id: 'p1s9', text: 'The recommended limit, suggested by researchers from the World Health Organisation, is no more than 8 if you want to stay healthy, but just one can of soda contains around 10.' }
+        ],
+        [
+          { id: 'p2s1', text: 'It is common knowledge that many drinks, in bottles or canned, contain a lot of sugar.' },
+          { id: 'p2s2', text: 'Although advertisements say that they are ‘energy-giving’, professional athletes and sportsmen and women usually stay away from them.' },
+          { id: 'p2s3', text: 'It is teenagers that are their greatest consumers.' },
+          { id: 'p2s4', text: 'And – although advertisers promise that these drinks will make people feel energetic and active – because of the type of chemicals they have, once a person has drunk all the soda, they simply feel hungry instead.' },
+          { id: 'p2s5', text: 'However, sugar is also in products that many shoppers find surprising, for example, cereal, which actually has a lot.' },
+          { id: 'p2s6', text: 'Because they believe it is a healthy kind of food, parents buy it for their children’s breakfast.' }
+        ],
+        [
+          { id: 'p3s1', text: 'A large part of the problem, according to nutritionists, is that people find it hard to understand the labels on the back of food products.' },
+          { id: 'p3s2', text: 'Nutritionists think this should be a lot easier for them.' },
+          { id: 'p3s3', text: 'But at the moment, manufacturers don’t have to write ‘sugar’ on them, but can use words like ‘corn syrup’ or ‘dextran’, which can result in confusion for consumers.' },
+          { id: 'p3s4', text: 'But why should we be worried about our sugar consumption?' },
+          { id: 'p3s5', text: 'Firstly, it is harmful to young children because it causes tooth decay; the pain from this can mean that children don’t get the amount of sleep they need.' },
+          { id: 'p3s6', text: 'As a result, they can’t concentrate when they are in class.' },
+          { id: 'p3s7', text: 'In this case, schools and governments have a duty to educate them about good and bad food choices.' },
+          { id: 'p3s8', text: 'For adults, the problems increase.' },
+          { id: 'p3s9', text: 'Eating too much sugar makes people quickly gain weight, it affects the heart and liver, and can lead to diabetes.' }
+        ]
+      ];
+
+      const ALL_SENTENCES = PASSAGE_PARAGRAPHS.flat();
+
+      const EXERCISES_META = [
+        { id: 'ex1', short: 'Ex 1', title: 'Pre-reading (True / False)', total: 5 },
+        { id: 'ex2', short: 'Ex 2', title: 'Skimming (Yes / No)', total: 5 },
+        { id: 'ex3', short: 'Ex 3', title: 'People & Definitions', total: 5 },
+        { id: 'ex4', short: 'Ex 4', title: 'Identifying Opinions', total: 5 },
+        { id: 'ex5', short: 'Ex 5', title: 'Synonyms & Paraphrasing', total: 6 },
+        { id: 'ex6', short: 'Ex 6', title: 'Selecting Keywords', total: 7 },
+        { id: 'ex7', short: 'Ex 7', title: 'Word-Form Prediction', total: 6 },
+        { id: 'ex8', short: 'Ex 8', title: 'Paraphrase Matching', total: 6 },
+        { id: 'ex9', short: 'Ex 9', title: 'IELTS Short Answers', total: 7 },
+        { id: 'ex10', short: 'Ex 10', title: 'Unit 1 Exam Tips', total: 5 }
+      ];
+
+      const EX1_DATA = [
+        { id: 1, q: 'The expression to have a sweet tooth means to like eating sweet foods, especially sweets and chocolate.', ans: 'True', exp: 'Idiom meaning a strong liking for sweet foods.' },
+        { id: 2, q: 'In 18th-century Europe, more poor people than rich people lost their teeth because of sugar.', ans: 'False', exp: 'Sugar was an expensive luxury in the 18th century, so wealthy people ate more and suffered more tooth decay.' },
+        { id: 3, q: 'If you drink a typical can of soda, you’ll consume about 10 sugar cubes.', ans: 'True', exp: 'A standard can of soda contains around 10 teaspoons/cubes of sugar.' },
+        { id: 4, q: 'In general, children in the USA consume a lot more sugar than their parents.', ans: 'False', exp: 'Both adults and children in the USA consume high amounts of sugar daily.' },
+        { id: 5, q: 'It is now possible to order chocolate-covered insects online.', ans: 'True', exp: 'Novelty food shops online sell chocolate-covered crickets, ants, and other insects.' }
+      ];
+
+      const EX2_DATA = [
+        { id: 1, q: 'The increase in the amount of sugar we eat.', ans: 'Yes' },
+        { id: 2, q: 'The places in the supermarket where you can find sugary products.', ans: 'No' },
+        { id: 3, q: 'The way that advertising sugary products has changed.', ans: 'No' },
+        { id: 4, q: 'The health problems that sugar causes in children.', ans: 'Yes' },
+        { id: 5, q: 'The health problems that sugar causes in adults.', ans: 'Yes' }
+      ];
+
+      const EX3_BANK = ['advertiser', 'consumer', 'manufacturer', 'nutritionist', 'researcher'];
+      const EX3_DATA = [
+        { id: 1, q: 'a person or company that makes a product', ans: 'manufacturer' },
+        { id: 2, q: 'a person who buys or uses a product', ans: 'consumer' },
+        { id: 3, q: 'a person who studies a subject carefully', ans: 'researcher' },
+        { id: 4, q: 'a person who gives advice about healthy eating', ans: 'nutritionist' },
+        { id: 5, q: 'a person who makes commercials to sell a product', ans: 'advertiser' }
+      ];
+
+      const EX4_DATA = [
+        { id: 1, q: '‘My report studies the effects of sugar on the health of people aged 15–24 in the USA.’', ans: 'researcher' },
+        { id: 2, q: '‘Feeling tired? New Choco-nut breakfast cereal will give you all the energy you need!’', ans: 'advertiser' },
+        { id: 3, q: '‘There are ten sugar cubes in every can of soda so you shouldn’t drink soda every day.’', ans: 'nutritionist' },
+        { id: 4, q: '‘Our factory sells 50% more sugar today than 50 years ago.’', ans: 'manufacturer' },
+        { id: 5, q: '‘I know sugar is bad for me, but I usually eat two bars of chocolate every day.’', ans: 'consumer' }
+      ];
+
+      const EX5_BANK = ['recommend that you', 'stay away from', 'not clear', 'consume', 'harmful to', 'was unexpected'];
+      const EX5_DATA = [
+        { id: 1, html: 'Sugar can be very <strong>bad for</strong> children.', ans: 'harmful to' },
+        { id: 2, html: 'My doctor said I was eating the wrong foods, which <strong>surprised me</strong>.', ans: 'was unexpected' },
+        { id: 3, html: 'We should buy and <strong>eat</strong> healthier food that doesn’t have a lot of sugar.', ans: 'consume' },
+        { id: 4, html: 'I try to <strong>avoid</strong> chocolate when I’m hungry because it’s not very healthy.', ans: 'stay away from' },
+        { id: 5, html: '<strong>I think you should</strong> go on a diet.', ans: 'recommend that you' },
+        { id: 6, html: 'A lot of information about good sugar and bad sugar is <strong>hard to understand</strong>.', ans: 'not clear' }
+      ];
+
+      const EX6_DATA = [
+        { id: 1, text: 'Which country consumes the least sugar per person?', count: 3, keys: ['country', 'least', 'sugar'] },
+        { id: 2, text: 'What is the maximum recommended number of teaspoons of sugar that a person should consume a day?', count: 4, keys: ['maximum', 'recommended', 'number', 'teaspoons'] },
+        { id: 3, text: 'Which group of people drink more sugary drinks than anyone else?', count: 3, keys: ['group', 'people', 'sugary'] },
+        { id: 4, text: 'How do people really feel after finishing sugary drinks?', count: 3, keys: ['how', 'feel', 'after'] },
+        { id: 5, text: 'Which food product has an unexpected amount of sugar?', count: 3, keys: ['food', 'product', 'unexpected'] },
+        { id: 6, text: 'What do nutritionists want to be clearer for consumers?', count: 3, keys: ['nutritionists', 'clearer', 'consumers'] },
+        { id: 7, text: 'What may decrease as a result of tooth decay in children?', count: 3, keys: ['decrease', 'tooth', 'decay'] }
+      ];
+
+      const EX7_DATA = [
+        { id: 1, html: 'What is the maximum recommended <strong>number of teaspoons</strong> of sugar that a person should consume a day?', opts: ['9', 'a few', 'a lot of'], ans: '9' },
+        { id: 2, html: 'Which <strong>group of people</strong> drink more sugary drinks than anyone else?', opts: ['Students', 'studies', 'student'], ans: 'Students' },
+        { id: 3, html: '<strong>How</strong> do people really <strong>feel</strong> after finishing sugary drinks?', opts: ['Happiness', 'exciting', 'excited'], ans: 'excited' },
+        { id: 4, html: 'Which <strong>food product</strong> has an unexpected amount of sugar?', opts: ['Cheese', 'dinner', 'lemonade'], ans: 'Cheese' },
+        { id: 5, html: 'What do nutritionists want to be <strong>clearer</strong> for consumers?', opts: ['Information', 'instructions', 'notice'], ans: 'Information' },
+        { id: 6, html: 'What may <strong>decrease</strong> as a result of tooth decay in children?', opts: ['Concentration', 'daily', 'clean'], ans: 'Concentration' }
+      ];
+
+      const EX8_BANK = [
+        'this can mean that',
+        'greatest consumers',
+        'recommended limit',
+        'which actually has a lot',
+        'think this should be a lot easier for them',
+        'soda'
+      ];
+      const EX8_DATA = [
+        { id: 1, q: 'the least sugar', ans: 'sweet food is less popular', example: true },
+        { id: 2, q: 'maximum recommended number', ans: 'recommended limit' },
+        { id: 3, q: 'group of people drink more', ans: 'greatest consumers' },
+        { id: 4, q: 'sugary drink(s)', ans: 'soda' },
+        { id: 5, q: 'unexpected amount of sugar', ans: 'which actually has a lot' },
+        { id: 6, q: 'want to be clearer for consumers', ans: 'think this should be a lot easier for them' },
+        { id: 7, q: 'as a result of', ans: 'this can mean that' }
+      ];
+
+      const EX9_DATA = [
+        {
+          id: 1,
+          q: 'Which country consumes the least sugar per person?',
+          accepted: ['india'],
+          display: 'India',
+          evidenceId: 'p1s7',
+          hint1: 'Check Paragraph 1 (middle, where countries with less sweet food are listed).',
+          hint2: 'You need the name of a single country.',
+          paraphrase: 'least sugar → “sweet food is less popular”'
+        },
+        {
+          id: 2,
+          q: 'What is the maximum recommended number of teaspoons of sugar that a person should consume a day?',
+          accepted: ['8', 'eight'],
+          display: '8',
+          evidenceId: 'p1s9',
+          hint1: 'Check the end of Paragraph 1 (World Health Organisation).',
+          hint2: 'You need a single number.',
+          paraphrase: 'maximum recommended number → “recommended limit”'
+        },
+        {
+          id: 3,
+          q: 'Which group of people drink more sugary drinks than anyone else?',
+          accepted: ['teenagers'],
+          display: 'teenagers',
+          evidenceId: 'p2s3',
+          hint1: 'Check Paragraph 2 (early/middle).',
+          hint2: 'You need a plural noun for an age group.',
+          paraphrase: 'group of people drink more → “greatest consumers”'
+        },
+        {
+          id: 4,
+          q: 'How do people really feel after finishing sugary drinks?',
+          accepted: ['hungry'],
+          display: 'hungry',
+          evidenceId: 'p2s4',
+          hint1: 'Check Paragraph 2 (middle, after mentioning chemicals).',
+          hint2: 'You need an adjective describing a feeling.',
+          paraphrase: 'after finishing sugary drinks → “once a person has drunk all the soda”'
+        },
+        {
+          id: 5,
+          q: 'Which food product has an unexpected amount of sugar?',
+          accepted: ['cereal'],
+          display: 'cereal',
+          evidenceId: 'p2s5',
+          hint1: 'Check the end of Paragraph 2 (breakfast food).',
+          hint2: 'You need a singular food noun.',
+          paraphrase: 'unexpected amount → “surprising... which actually has a lot”'
+        },
+        {
+          id: 6,
+          q: 'What do nutritionists want to be clearer for consumers?',
+          accepted: ['labels'],
+          display: 'labels',
+          evidenceId: 'p3s1',
+          hint1: 'Check the start of Paragraph 3.',
+          hint2: 'You need a plural noun found on the back of food products.',
+          paraphrase: 'want to be clearer → “think this should be a lot easier for them”'
+        },
+        {
+          id: 7,
+          q: 'What may decrease as a result of tooth decay in children?',
+          accepted: ['sleep'],
+          display: 'sleep',
+          evidenceId: 'p3s5',
+          hint1: 'Check Paragraph 3 (middle, about young children).',
+          hint2: 'You need an uncountable noun that children don’t get enough of.',
+          paraphrase: 'as a result of → “the pain from this can mean that”'
+        }
+      ];
+
+      const EX10_BANK = [
+        'different occupations',
+        'is not the same',
+        'one word or one number',
+        'question words',
+        'the same order'
+      ];
+      const EX10_DATA = [
+        { id: 1, before: 'When the instruction says ‘choose ONE WORD OR A NUMBER ONLY’ from the passage, you must only write', after: 'that you can find in the text.', ans: 'one word or one number' },
+        { id: 2, before: 'The answers for the short answer questions task follow', after: 'as the questions.', ans: 'the same order' },
+        { id: 3, before: 'The language before, around or after the answers in the text', after: 'as the language in the questions.', ans: 'is not the same' },
+        { id: 4, before: 'It can be useful to learn the names for', after: '.', ans: 'different occupations' },
+        { id: 5, before: 'It is a good idea to predict what kind of information might follow', after: 'like ‘which’, ‘where’ and ‘who’.', ans: 'question words' }
+      ];
+
+      /* ======================================================================
+         2. STATE MANAGEMENT & LOCALSTORAGE
+         ====================================================================== */
+      function getDefaultState() {
+        return {
+          view: 'ex1',
+          studentName: '',
+          darkMode: false,
+          inAppDismissed: false,
+          fontSizePx: 15,
+          relaxedSpacing: false,
+          scratchpad: '',
+          speechRate: 1.0,
+          selectedVoiceURI: '',
+          elapsedSeconds: 0,
+          hintsOpened: [],
+          ex9Flags: [],
+          highlights: { ex2: [], ex9: [] },
+          answers: {
+            ex1: {}, ex2: {}, ex3: {}, ex4: {}, ex5: {},
+            ex6: {}, ex7: {}, ex8: {}, ex9: {}, ex10: {}
+          },
+          checked: {
+            ex1: false, ex2: false, ex3: false, ex4: false, ex5: false,
+            ex6: false, ex7: false, ex8: false, ex9: false, ex10: false
+          },
+          scores: {}
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          return Object.assign(def, parsed, {
+            answers: Object.assign(def.answers, parsed.answers || {}),
+            checked: Object.assign(def.checked, parsed.checked || {}),
+            highlights: Object.assign(def.highlights, parsed.highlights || {})
+          });
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      let state = loadState();
+      let activeChip = null; // { exId, val }
+      let highlighterOn = { ex2: false, ex9: false };
+      let scratchpadOpen = { ex2: false, ex9: false };
+      let ex9HintLevel = {};
+      let ex2Timer = { sec: 120, running: false, id: null };
+      let ex9Timer = { enabled: false, sec: 600, running: false, id: null };
+      let flashcardIndex = 0;
+      const flashcardDeck = Object.values(GLOSSARY);
+
+      // Quietly track active study time
+      setInterval(() => {
+        if (state.view !== 'results' && !document.hidden) {
+          state.elapsedSeconds = (state.elapsedSeconds || 0) + 1;
+          if (state.elapsedSeconds % 10 === 0) saveState();
+        }
+      }, 1000);
+
+      /* ======================================================================
+         3. UTILITIES, TOAST, COPY GUARD, CLIPBOARD
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatMMSS(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function attachCopyGuard(el) {
+        if (!el) return;
+        el.classList.add('no-copy');
+        ['copy', 'cut', 'contextmenu'].forEach(evt => {
+          el.addEventListener(evt, (e) => {
+            if (e.target.closest('input, textarea, select')) return;
+            e.preventDefault();
+          });
+        });
+      }
+
+      function copyToClipboard(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('📋 Score report copied! Ready to paste in Telegram.');
+        } catch (e) {
+          showToast('Could not copy automatically. Please screenshot your report.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ======================================================================
+         4. TIERED UK VOICE ENGINE (EDGE, SAFARI, CHROME)
+         ====================================================================== */
+      let rankedVoices = [];
+      let speech = { playing: false, paused: false, idx: 0, exId: null };
+
+      function rankVoice(v) {
+        const name = (v.name || '').toLowerCase();
+        const lang = (v.lang || '').toLowerCase().replace('_', '-');
+        const isGB = lang === 'en-gb' || lang.startsWith('en-gb') || name.includes('united kingdom') || name.includes('uk english') || name.includes('british');
+
+        if (isGB) {
+          // Tier 1: Microsoft Edge Natural UK
+          if ((name.includes('natural') || name.includes('online')) &&
+              (name.includes('sonia') || name.includes('libby') || name.includes('ryan') || name.includes('maisie') || name.includes('thomas') || name.includes('microsoft'))) {
+            return { voice: v, tier: 1, badge: 'Natural UK', label: v.name };
+          }
+          // Tier 2: Apple / Safari Enhanced & UK voices
+          if (name.includes('daniel') || name.includes('martha') || name.includes('serena') || name.includes('arthur') || name.includes('kate') || name.includes('oliver') || name.includes('stephanie')) {
+            return { voice: v, tier: 2, badge: name.includes('enhanced') || name.includes('premium') ? 'Natural UK' : 'UK Voice', label: v.name };
+          }
+          // Tier 3: Chrome Google UK English
+          if (name.includes('google uk english')) {
+            return { voice: v, tier: 3, badge: 'UK Voice', label: v.name };
+          }
+          // Tier 4: Any other en-GB voice
+          return { voice: v, tier: 4, badge: 'UK Voice', label: v.name };
+        }
+        return null;
+      }
+
+      function loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const all = window.speechSynthesis.getVoices() || [];
+        const gb = [];
+        all.forEach(v => {
+          const r = rankVoice(v);
+          if (r) gb.push(r);
+        });
+        gb.sort((a, b) => a.tier - b.tier || a.label.localeCompare(b.label));
+
+        if (gb.length === 0) {
+          // Tier 5: English fallback
+          const en = all.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+          en.slice(0, 5).forEach(v => gb.push({ voice: v, tier: 5, badge: 'UK Voice', label: v.name }));
+        }
+        rankedVoices = gb;
+        if (!state.selectedVoiceURI && rankedVoices.length > 0) {
+          state.selectedVoiceURI = rankedVoices[0].voice.voiceURI;
+        }
+        refreshVoiceDropdowns();
+      }
+
+      function getSelectedVoiceObj() {
+        if (rankedVoices.length === 0) return null;
+        return rankedVoices.find(r => r.voice.voiceURI === state.selectedVoiceURI) || rankedVoices[0];
+      }
+
+      function refreshVoiceDropdowns() {
+        document.querySelectorAll('.voice-select').forEach(sel => {
+          sel.innerHTML = '';
+          if (rankedVoices.length === 0) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'Default UK Voice';
+            sel.appendChild(opt);
+          } else {
+            rankedVoices.forEach(r => {
+              const opt = document.createElement('option');
+              opt.value = r.voice.voiceURI;
+              opt.textContent = r.label.replace('Microsoft ', '').replace(' Online (Natural)', ' ★');
+              if (r.voice.voiceURI === state.selectedVoiceURI) opt.selected = true;
+              sel.appendChild(opt);
+            });
+          }
+        });
+        const active = getSelectedVoiceObj();
+        document.querySelectorAll('.quality-badge').forEach(b => {
+          b.textContent = active ? active.badge : 'UK Voice';
+        });
+      }
+
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function clearSpeakingHighlight() {
+        document.querySelectorAll('.passage-sent.speaking').forEach(el => el.classList.remove('speaking'));
+      }
+
+      function updateSpeechUI() {
+        document.querySelectorAll('.speech-play-btn').forEach(btn => {
+          btn.textContent = (speech.playing && !speech.paused) ? '⏸ Pause' : (speech.paused ? '▶ Resume' : '▶ Read Aloud (UK)');
+        });
+      }
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        speech.playing = false;
+        speech.paused = false;
+        speech.idx = 0;
+        clearSpeakingHighlight();
+        updateSpeechUI();
+      }
+
+      function speakNextSentence() {
+        if (!speech.playing || speech.paused) return;
+        if (speech.idx >= ALL_SENTENCES.length) {
+          stopSpeech();
+          return;
+        }
+        const sent = ALL_SENTENCES[speech.idx];
+        clearSpeakingHighlight();
+        document.querySelectorAll(`.passage-sent[data-sid="${sent.id}"]`).forEach(el => {
+          el.classList.add('speaking');
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        const utt = new SpeechSynthesisUtterance(sent.text);
+        const vObj = getSelectedVoiceObj();
+        if (vObj) utt.voice = vObj.voice;
+        utt.lang = 'en-GB';
+        utt.rate = state.speechRate || 1.0;
+
+        utt.onend = () => {
+          if (speech.playing && !speech.paused) {
+            speech.idx++;
+            speakNextSentence();
+          }
+        };
+        utt.onerror = () => {
+          if (speech.playing && !speech.paused) stopSpeech();
+        };
+        window.speechSynthesis.speak(utt);
+      }
+
+      function togglePassageSpeech(exId) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Read Aloud is not supported in this browser.');
+          return;
+        }
+        if (speech.playing && !speech.paused) {
+          // Safe pause: cancel current utterance, remember sentence index
+          speech.paused = true;
+          window.speechSynthesis.cancel();
+          updateSpeechUI();
+          return;
+        }
+        if (speech.paused) {
+          speech.paused = false;
+          speech.playing = true;
+          updateSpeechUI();
+          window.speechSynthesis.cancel();
+          setTimeout(speakNextSentence, 40);
+          return;
+        }
+        // Start fresh with iOS Safari audio primer
+        window.speechSynthesis.cancel();
+        speech.exId = exId;
+        speech.idx = 0;
+        speech.playing = true;
+        speech.paused = false;
+        updateSpeechUI();
+        setTimeout(speakNextSentence, 40);
+      }
+
+      function speakSingleWord(word) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Audio not supported in this browser.');
+          return;
+        }
+        stopSpeech();
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(word);
+        const vObj = getSelectedVoiceObj();
+        if (vObj) utt.voice = vObj.voice;
+        utt.lang = 'en-GB';
+        utt.rate = 0.92;
+        setTimeout(() => window.speechSynthesis.speak(utt), 35);
+      }
+
+      /* ======================================================================
+         5. VOCABULARY POPOVER & GLOSSARY INJECTION
+         ====================================================================== */
+      let activePopWord = '';
+
+      function hideVocabPopover() {
+        document.getElementById('vocabPopover').classList.add('hidden');
+      }
+
+      function showVocabPopover(termKey, anchorEl) {
+        const entry = GLOSSARY[termKey];
+        if (!entry) return;
+        activePopWord = entry.word;
+        document.getElementById('vpWord').textContent = entry.word;
+        document.getElementById('vpPos').textContent = entry.pos;
+        document.getElementById('vpDef').textContent = entry.def;
+
+        const pop = document.getElementById('vocabPopover');
+        pop.classList.remove('hidden');
+
+        const rect = anchorEl.getBoundingClientRect();
+        const popW = Math.min(310, window.innerWidth * 0.9);
+        let left = Math.max(12, Math.min(rect.left, window.innerWidth - popW - 12));
+        let top = rect.bottom + 8;
+        if (top + 165 > window.innerHeight) {
+          top = Math.max(12, rect.top - 165);
+        }
+        pop.style.left = `${left}px`;
+        pop.style.top = `${top}px`;
+      }
+
+      function formatSentenceWithGlossary(text) {
+        const escaped = escapeHtml(text);
+        const pattern = new RegExp(`\\b(${GLOSSARY_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi');
+        return escaped.replace(pattern, (match) => {
+          const key = match.toLowerCase();
+          return `<span class="vocab-term" data-term="${key}">${match}</span>`;
+        });
+      }
+
+      /* ======================================================================
+         6. PASSAGE PANEL BUILDER (USED IN EX 2, EX 9, AND MOBILE DRAWER)
+         ====================================================================== */
+      function stopEx2Timer() {
+        if (ex2Timer.id) clearInterval(ex2Timer.id);
+        ex2Timer.id = null;
+        ex2Timer.running = false;
+      }
+
+      function stopEx9Timer() {
+        if (ex9Timer.id) clearInterval(ex9Timer.id);
+        ex9Timer.id = null;
+        ex9Timer.running = false;
+      }
+
+      function buildPassagePanel(exId, isStickyDesktop) {
+        const panel = document.createElement('div');
+        panel.className = 'passage-panel' + (isStickyDesktop ? ' sticky-desktop' : '');
+
+        // Toolbar
+        const tb = document.createElement('div');
+        tb.className = 'passage-toolbar';
+
+        // Row 1: Read Aloud + Speed + Voice Selector
+        const row1 = document.createElement('div');
+        row1.className = 'toolbar-row';
+
+        const audioGrp = document.createElement('div');
+        audioGrp.className = 'toolbar-group';
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'tool-btn active speech-play-btn';
+        playBtn.textContent = (speech.playing && !speech.paused) ? '⏸ Pause' : '▶ Read Aloud (UK)';
+        playBtn.addEventListener('click', () => togglePassageSpeech(exId));
+
+        const stopBtn = document.createElement('button');
+        stopBtn.type = 'button';
+        stopBtn.className = 'tool-btn';
+        stopBtn.textContent = '⏹ Stop';
+        stopBtn.addEventListener('click', stopSpeech);
+
+        audioGrp.appendChild(playBtn);
+        audioGrp.appendChild(stopBtn);
+
+        [0.8, 1.0, 1.15].forEach(spd => {
+          const sb = document.createElement('button');
+          sb.type = 'button';
+          sb.className = 'tool-btn' + (state.speechRate === spd ? ' active' : '');
+          sb.textContent = `${spd}x`;
+          sb.addEventListener('click', () => {
+            state.speechRate = spd;
+            saveState();
+            renderView();
+          });
+          audioGrp.appendChild(sb);
+        });
+
+        const voiceGrp = document.createElement('div');
+        voiceGrp.className = 'toolbar-group';
+
+        const sel = document.createElement('select');
+        sel.className = 'voice-select';
+        sel.setAttribute('aria-label', 'Select UK Voice');
+        sel.addEventListener('change', (e) => {
+          state.selectedVoiceURI = e.target.value;
+          saveState();
+          refreshVoiceDropdowns();
+        });
+
+        const qBadge = document.createElement('span');
+        qBadge.className = 'quality-badge';
+        qBadge.textContent = 'UK Voice';
+
+        voiceGrp.appendChild(sel);
+        voiceGrp.appendChild(qBadge);
+
+        row1.appendChild(audioGrp);
+        row1.appendChild(voiceGrp);
+        tb.appendChild(row1);
+
+        // Row 2: Comfort Controls + Highlighter + Scratchpad + Ex2 Skimming Timer
+        const row2 = document.createElement('div');
+        row2.className = 'toolbar-row';
+
+        const leftTools = document.createElement('div');
+        leftTools.className = 'toolbar-group';
+
+        const aMinus = document.createElement('button');
+        aMinus.type = 'button';
+        aMinus.className = 'tool-btn';
+        aMinus.textContent = 'A-';
+        aMinus.addEventListener('click', () => {
+          state.fontSizePx = Math.max(13, state.fontSizePx - 1);
+          saveState();
+          document.querySelectorAll('.passage-body').forEach(b => b.style.fontSize = `${state.fontSizePx}px`);
+        });
+
+        const aPlus = document.createElement('button');
+        aPlus.type = 'button';
+        aPlus.className = 'tool-btn';
+        aPlus.textContent = 'A+';
+        aPlus.addEventListener('click', () => {
+          state.fontSizePx = Math.min(22, state.fontSizePx + 1);
+          saveState();
+          document.querySelectorAll('.passage-body').forEach(b => b.style.fontSize = `${state.fontSizePx}px`);
+        });
+
+        const spaceBtn = document.createElement('button');
+        spaceBtn.type = 'button';
+        spaceBtn.className = 'tool-btn' + (state.relaxedSpacing ? ' active' : '');
+        spaceBtn.textContent = state.relaxedSpacing ? 'Spacing: Relaxed' : 'Spacing: Normal';
+        spaceBtn.addEventListener('click', () => {
+          state.relaxedSpacing = !state.relaxedSpacing;
+          saveState();
+          renderView();
+        });
+
+        const hlBtn = document.createElement('button');
+        hlBtn.type = 'button';
+        hlBtn.className = 'tool-btn' + (highlighterOn[exId] ? ' active' : '');
+        hlBtn.textContent = highlighterOn[exId] ? '🖍️ Highlighter: ON' : '🖍️ Highlight';
+        hlBtn.addEventListener('click', () => {
+          highlighterOn[exId] = !highlighterOn[exId];
+          renderView();
+        });
+
+        const clearHlBtn = document.createElement('button');
+        clearHlBtn.type = 'button';
+        clearHlBtn.className = 'tool-btn';
+        clearHlBtn.textContent = 'Clear HL';
+        clearHlBtn.addEventListener('click', () => {
+          state.highlights[exId] = [];
+          saveState();
+          renderView();
+          showToast('Highlights cleared.');
+        });
+
+        const notesBtn = document.createElement('button');
+        notesBtn.type = 'button';
+        notesBtn.className = 'tool-btn' + (scratchpadOpen[exId] ? ' active' : '');
+        notesBtn.textContent = '📝 Notes';
+        notesBtn.addEventListener('click', () => {
+          scratchpadOpen[exId] = !scratchpadOpen[exId];
+          renderView();
+        });
+
+        leftTools.append(aMinus, aPlus, spaceBtn, hlBtn, clearHlBtn, notesBtn);
+        row2.appendChild(leftTools);
+
+        if (exId === 'ex2') {
+          const timerGrp = document.createElement('div');
+          timerGrp.className = 'toolbar-group';
+
+          const wpm = document.createElement('span');
+          wpm.className = 'wpm-badge';
+          wpm.textContent = '~375 words • Target: ~190 WPM';
+
+          const tDisp = document.createElement('span');
+          tDisp.className = 'timer-pill';
+          tDisp.id = 'ex2TimerDisp';
+          tDisp.textContent = formatMMSS(ex2Timer.sec);
+
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = 'tool-btn';
+          tBtn.textContent = ex2Timer.running ? '⏸ Pause' : '▶ 2m Timer';
+          tBtn.addEventListener('click', () => {
+            if (ex2Timer.running) {
+              stopEx2Timer();
+            } else {
+              if (ex2Timer.sec <= 0) ex2Timer.sec = 120;
+              ex2Timer.running = true;
+              ex2Timer.id = setInterval(() => {
+                ex2Timer.sec--;
+                const d = document.getElementById('ex2TimerDisp');
+                if (d) d.textContent = formatMMSS(ex2Timer.sec);
+                if (ex2Timer.sec <= 0) {
+                  stopEx2Timer();
+                  showToast('⏱️ 2-minute skimming time is up!');
+                  renderView();
+                }
+              }, 1000);
+            }
+            renderView();
+          });
+
+          const tReset = document.createElement('button');
+          tReset.type = 'button';
+          tReset.className = 'tool-btn';
+          tReset.textContent = '↺';
+          tReset.addEventListener('click', () => {
+            stopEx2Timer();
+            ex2Timer.sec = 120;
+            renderView();
+          });
+
+          timerGrp.append(wpm, tDisp, tBtn, tReset);
+          row2.appendChild(timerGrp);
+        }
+
+        tb.appendChild(row2);
+        panel.appendChild(tb);
+
+        // Collapsible Scratchpad
+        if (scratchpadOpen[exId]) {
+          const sp = document.createElement('div');
+          sp.className = 'scratchpad-box';
+          sp.innerHTML = '<div style="font-size:0.76rem; font-weight:800; margin-bottom:0.3rem; color:var(--text-secondary);">📝 IELTS Scratchpad (Auto-saved)</div>';
+          const ta = document.createElement('textarea');
+          ta.placeholder = 'Jot down paragraph topics, keywords, or notes...';
+          ta.value = state.scratchpad || '';
+          ta.addEventListener('input', (e) => {
+            state.scratchpad = e.target.value;
+            saveState();
+          });
+          sp.appendChild(ta);
+          panel.appendChild(sp);
+        }
+
+        // Passage Body
+        const body = document.createElement('div');
+        body.className = 'passage-body' + (state.relaxedSpacing ? ' relaxed' : '') + (highlighterOn[exId] ? ' highlighter-on' : '');
+        body.style.fontSize = `${state.fontSizePx}px`;
+        attachCopyGuard(body);
+
+        const h3 = document.createElement('h3');
+        h3.className = 'passage-title';
+        h3.textContent = 'How our sweet tooth is hurting us';
+        body.appendChild(h3);
+
+        const hlList = state.highlights[exId] || [];
+        PASSAGE_PARAGRAPHS.forEach(para => {
+          const p = document.createElement('p');
+          p.className = 'passage-p';
+          para.forEach(s => {
+            const span = document.createElement('span');
+            span.className = 'passage-sent' + (hlList.includes(s.id) ? ' hl-yellow' : '');
+            span.dataset.sid = s.id;
+            span.innerHTML = formatSentenceWithGlossary(s.text) + ' ';
+            span.addEventListener('click', (e) => {
+              const termEl = e.target.closest('.vocab-term');
+              if (termEl) {
+                e.stopPropagation();
+                showVocabPopover(termEl.dataset.term, termEl);
+                return;
+              }
+              if (highlighterOn[exId]) {
+                const arr = state.highlights[exId] || [];
+                const idx = arr.indexOf(s.id);
+                if (idx >= 0) arr.splice(idx, 1);
+                else arr.push(s.id);
+                state.highlights[exId] = arr;
+                saveState();
+                span.classList.toggle('hl-yellow', idx < 0);
+              }
+            });
+            p.appendChild(span);
+          });
+          body.appendChild(p);
+        });
+
+        panel.appendChild(body);
+        setTimeout(refreshVoiceDropdowns, 0);
+        return panel;
+      }
+
+      /* ======================================================================
+         7. HEADER, NAVIGATION & EXERCISE FOOTER ACTIONS
+         ====================================================================== */
+      function updateHeaderUI() {
+        const checkedCount = EXERCISES_META.filter(m => state.checked[m.id]).length;
+        const pct = Math.round((checkedCount / 10) * 100);
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('progressLabel').textContent = `${checkedCount} / 10 Checked`;
+
+        const nav = document.getElementById('navPills');
+        nav.innerHTML = '';
+        EXERCISES_META.forEach(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-pill' + (state.view === m.id ? ' active' : '') + (state.checked[m.id] ? ' completed' : '');
+          btn.textContent = state.checked[m.id] ? `${m.short} ✓` : m.short;
+          btn.addEventListener('click', () => navigateTo(m.id));
+          nav.appendChild(btn);
+        });
+
+        const repBtn = document.createElement('button');
+        repBtn.type = 'button';
+        repBtn.className = 'nav-pill' + (state.view === 'results' ? ' active' : '');
+        repBtn.textContent = '📊 Score Report';
+        repBtn.addEventListener('click', () => navigateTo('results'));
+        nav.appendChild(repBtn);
+
+        const fab = document.getElementById('peekFab');
+        fab.classList.toggle('show', state.view === 'ex2' || state.view === 'ex9');
+      }
+
+      function navigateTo(view) {
+        stopEx2Timer();
+        stopEx9Timer();
+        stopSpeech();
+        hideVocabPopover();
+        closePeekDrawer();
+        activeChip = null;
+        state.view = view;
+        saveState();
+        updateHeaderUI();
+        renderView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function buildActionBar(exId, onCheck) {
+        const idx = EXERCISES_META.findIndex(m => m.id === exId);
+        const bar = document.createElement('div');
+        bar.className = 'ex-actions';
+
+        const left = document.createElement('div');
+        left.className = 'ex-actions-group';
+
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'btn btn-primary';
+        checkBtn.textContent = state.checked[exId] ? '✓ Re-check Answers' : '✓ Check Answers';
+        checkBtn.addEventListener('click', onCheck);
+
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'btn btn-secondary';
+        retryBtn.textContent = '↺ Retry Exercise';
+        retryBtn.addEventListener('click', () => {
+          state.answers[exId] = {};
+          state.checked[exId] = false;
+          delete state.scores[exId];
+          activeChip = null;
+          saveState();
+          updateHeaderUI();
+          renderView();
+          showToast(`Exercise ${idx + 1} cleared.`);
+        });
+
+        left.append(checkBtn, retryBtn);
+
+        const right = document.createElement('div');
+        right.className = 'ex-actions-group';
+
+        if (idx > 0) {
+          const prev = document.createElement('button');
+          prev.type = 'button';
+          prev.className = 'btn btn-secondary';
+          prev.textContent = `← ${EXERCISES_META[idx - 1].short}`;
+          prev.addEventListener('click', () => navigateTo(EXERCISES_META[idx - 1].id));
+          right.appendChild(prev);
+        }
+
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'btn btn-accent';
+        if (idx < EXERCISES_META.length - 1) {
+          next.textContent = `Next: ${EXERCISES_META[idx + 1].short} →`;
+          next.addEventListener('click', () => navigateTo(EXERCISES_META[idx + 1].id));
+        } else {
+          next.textContent = '📊 View Score Report →';
+          next.addEventListener('click', () => navigateTo('results'));
+        }
+        right.appendChild(next);
+
+        bar.append(left, right);
+        return bar;
+      }
+
+      /* ======================================================================
+         8. RENDERERS FOR ALL 10 EXERCISES
+         ====================================================================== */
+      function renderEx1(container) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="ex-header">
+            <div>
+              <span class="ex-badge">Unit 1 • Exercise 1</span>
+              <h2 class="ex-title">Pre-reading Warm-up (True or False)</h2>
+              <p class="ex-desc">Before you read the text, look at the statements. Do you think they are True or False?</p>
+            </div>
+          </div>
+        `;
+        const list = document.createElement('div');
+        list.className = 'q-list';
+        attachCopyGuard(list);
+
+        const ans = state.answers.ex1;
+        const checked = state.checked.ex1;
+
+        EX1_DATA.forEach(item => {
+          const chosen = ans[item.id];
+          const ok = checked && chosen === item.ans;
+          const bad = checked && chosen !== item.ans;
+
+          const qEl = document.createElement('div');
+          qEl.className = 'q-item' + (ok ? ' correct' : bad ? ' incorrect' : '');
+          qEl.innerHTML = `<div class="q-text"><span class="q-num">${item.id}</span>${item.q}</div>`;
+
+          const row = document.createElement('div');
+          row.className = 'option-row';
+          ['True', 'False'].forEach(opt => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'opt-btn' + (chosen === opt ? ' selected' : '');
+            b.textContent = opt;
+            b.addEventListener('click', () => {
+              ans[item.id] = opt;
+              saveState();
+              renderView();
+            });
+            row.appendChild(b);
+          });
+          qEl.appendChild(row);
+
+          if (checked) {
+            const fb = document.createElement('div');
+            fb.className = 'q-feedback ' + (ok ? 'ok' : 'bad');
+            fb.innerHTML = `<span>${ok ? '✓ Correct!' : `✗ Answer: ${item.ans}`} — ${item.exp}</span>`;
+            qEl.appendChild(fb);
+          }
+          list.appendChild(qEl);
+        });
+
+        card.appendChild(list);
+        card.appendChild(buildActionBar('ex1', () => {
+          let earned = 0;
+          EX1_DATA.forEach(i => { if (ans[i.id] === i.ans) earned++; });
+          state.checked.ex1 = true;
+          state.scores.ex1 = { earned, total: 5 };
+          saveState();
+          updateHeaderUI();
+          renderView();
+          showToast(`Exercise 1: ${earned} / 5`);
+        }));
+        container.appendChild(card);
+      }
+
+      function renderEx2(container) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="ex-header">
+            <div>
+              <span class="ex-badge">Unit 1 • Exercise 2</span>
+              <h2 class="ex-title">Skimming the Passage (Yes / No)</h2>
+              <p class="ex-desc">Quickly read the text to understand what it is about. Which ideas in sentences 1–5 are mentioned in the text?</p>
+            </div>
+          </div>
+        `;
+
+        const split = document.createElement('div');
+        split.className = 'split-layout';
+        split.appendChild(buildPassagePanel('ex2', true));
+
+        const rightCol = document.createElement('div');
+        const list = document.createElement('div');
+        list.className = 'q-list';
+        attachCopyGuard(list);
+
+        const ans = state.answers.ex2;
+        const checked = state.checked.ex2;
+
+        EX2_DATA.forEach(item => {
+          const chosen = ans[item.id];
+          const ok = checked && chosen === item.ans;
+          const bad = checked && chosen !== item.ans;
+
+          const qEl = document.createElement('div');
+          qEl.className = 'q-item' + (ok ? ' correct' : bad ? ' incorrect' : '');
+          qEl.innerHTML = `<div class="q-text"><span class="q-num">${item.id}</span>${item.q}</div>`;
+
+          const row = document.createElement('div');
+          row.className = 'option-row';
+          ['Yes', 'No'].forEach(opt => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'opt-btn' + (chosen === opt ? ' selected' : '');
+            b.textContent = opt;
+            b.addEventListener('click', () => {
+              ans[item.id] = opt;
+              saveState();
+              renderView();
+            });
+            row.appendChild(b);
+          });
+          qEl.appendChild(row);
+
+          if (checked) {
+            const fb = document.createElement('div');
+            fb.className = 'q-feedback ' + (ok ? 'ok' : 'bad');
+            fb.textContent = ok ? '✓ Correct!' : `✗ Correct answer: ${item.ans}`;
+            qEl.appendChild(fb);
+          }
+          list.appendChild(qEl);
+        });
+
+        rightCol.appendChild(list);
+        split.appendChild(rightCol);
+        card.appendChild(split);
+
+        card.appendChild(buildActionBar('ex2', () => {
+          let earned = 0;
+          EX2_DATA.forEach(i => { if (ans[i.id] === i.ans) earned++; });
+          state.checked.ex2 = true;
+          state.scores.ex2 = { earned, total: 5 };
+          saveState();
+          updateHeaderUI();
+          renderView();
+          showToast(`Exercise 2: ${earned} / 5`);
+        }));
+        container.appendChild(card);
+      }
+
+      function renderWordBankExercise(container, cfg) {
+        const { exId, badge, title, desc, tip, bank, items, isGapFill } = cfg;
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="ex-header">
+            <div>
+              <span class="ex-badge">${badge}</span>
+              <h2 class="ex-title">${title}</h2>
+              <p class="ex-desc">${desc}</p>
+            </div>
+          </div>
+          ${tip ? `<div class="tip-box">${tip}</div>` : ''}
+        `;
+
+        const ans = state.answers[exId];
+        const checked = state.checked[exId];
+        const usedVals = Object.values(ans);
+
+        const bankEl = document.createElement('div');
+        bankEl.className = 'word-bank';
+        bank.forEach(word => {
+          const isUsed = usedVals.includes(word);
+          const isAct = activeChip && activeChip.exId === exId && activeChip.val === word;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'bank-chip' + (isAct ? ' active' : '') + (isUsed && !isAct ? ' used' : '');
+          chip.textContent = word;
+          chip.addEventListener('click', () => {
+            if (isAct) activeChip = null;
+            else activeChip = { exId, val: word };
+            renderView();
+          });
+          bankEl.appendChild(chip);
+        });
+        card.appendChild(bankEl);
+
+        const list = document.createElement('div');
+        list.className = 'q-list';
+        attachCopyGuard(list);
+
+        items.forEach(item => {
+          if (item.example) {
+            const qEl = document.createElement('div');
+            qEl.className = 'q-item';
+            qEl.innerHTML = `
+              <div class="q-text"><span class="q-num">${item.id}</span>${item.q} <span style="font-size:0.75rem; color:var(--accent); font-weight:800;">(Example)</span></div>
+              <div><span class="slot-btn example-slot">${item.ans}</span></div>
+            `;
+            list.appendChild(qEl);
+            return;
+          }
+
+          const val = ans[item.id] || '';
+          const ok = checked && val === item.ans;
+          const bad = checked && val !== item.ans;
+
+          const qEl = document.createElement('div');
+          qEl.className = 'q-item' + (ok ? ' correct' : bad ? ' incorrect' : '');
+
+          const textDiv = document.createElement('div');
+          textDiv.className = 'q-text';
+
+          const slot = document.createElement('button');
+          slot.type = 'button';
+          slot.className = 'slot-btn' + (val ? ' filled' : '');
+          slot.textContent = val || 'Tap word above, then tap here';
+          slot.addEventListener('click', () => {
+            if (activeChip && activeChip.exId === exId) {
+              // Remove from any other slot if already placed
+              Object.keys(ans).forEach(k => { if (ans[k] === activeChip.val) delete ans[k]; });
+              ans[item.id] = activeChip.val;
+              activeChip = null;
+              saveState();
+              renderView();
+            } else if (val) {
+              delete ans[item.id];
+              saveState();
+              renderView();
+            } else {
+              showToast('First tap a word in the word bank above.');
+            }
+          });
+
+          if (isGapFill) {
+            slot.style.marginTop = '0';
+            slot.style.margin = '0 0.35rem';
+            textDiv.innerHTML = `<span class="q-num">${item.id}</span>${item.before} `;
+            textDiv.appendChild(slot);
+            textDiv.appendChild(document.createTextNode(' ' + item.after));
+            qEl.appendChild(textDiv);
+          } else {
+            textDiv.innerHTML = `<span class="q-num">${item.id}</span>${item.html || item.q}`;
+            qEl.appendChild(textDiv);
+            const slotWrap = document.createElement('div');
+            slotWrap.appendChild(slot);
+            qEl.appendChild(slotWrap);
+          }
+
+          if (checked) {
+            const fb = document.createElement('div');
+            fb.className = 'q-feedback ' + (ok ? 'ok' : 'bad');
+            fb.textContent = ok ? '✓ Correct!' : `✗ Correct answer: ${item.ans}`;
+            qEl.appendChild(fb);
+          }
+
+          list.appendChild(qEl);
+        });
+
+        card.appendChild(list);
+        const gradable = items.filter(i => !i.example);
+        card.appendChild(buildActionBar(exId, () => {
+          let earned = 0;
+          gradable.forEach(i => { if (ans[i.id] === i.ans) earned++; });
+          state.checked[exId] = true;
+          state.scores[exId] = { earned, total: gradable.length };
+          saveState();
+          updateHeaderUI();
+          renderView();
+          showToast(`${badge}: ${earned} / ${gradable.length}`);
+        }));
+        container.appendChild(card);
+      }
+
+      function renderEx6(container) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="ex-header">
+            <div>
+              <span class="ex-badge">Unit 1 • Exercise 6</span>
+              <h2 class="ex-title">Selecting Keywords in Questions</h2>
+              <p class="ex-desc">Tap the key words that show the type of information you need to look for. The counter shows how many words to select.</p>
+            </div>
+          </div>
+          <div class="tip-box">
+            <strong>IELTS Tip:</strong> Before looking for exact answers, identify the key words in each question (like <em>country</em> or <em>number</em>) so you can scan for the right paragraph quickly.
+          </div>
+        `;
+
+        const list = document.createElement('div');
+        list.className = 'q-list';
+        attachCopyGuard(list);
+
+        const ans = state.answers.ex6;
+        const checked = state.checked.ex6;
+
+        EX6_DATA.forEach(item => {
+          const picked = Array.isArray(ans[item.id]) ? ans[item.id] : [];
+          const pickedNorm = picked.map(w => w.toLowerCase());
+          const ok = checked && pickedNorm.length === item.keys.length && item.keys.every(k => pickedNorm.includes(k));
+          const bad = checked && !ok;
+
+          const qEl = document.createElement('div');
+          qEl.className = 'q-item' + (ok ? ' correct' : bad ? ' incorrect' : '');
+
+          const top = document.createElement('div');
+          top.className = 'q-top';
+          top.innerHTML = `<span class="q-num">${item.id}</span><span class="kw-counter">${picked.length} / ${item.count} selected</span>`;
+          qEl.appendChild(top);
+
+          const line = document.createElement('div');
+          line.className = 'kw-line';
+
+          item.text.split(' ').forEach((rawWord) => {
+            const clean = rawWord.replace(/[?.,]/g, '').toLowerCase();
+            const isSel = pickedNorm.includes(clean);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'kw-word';
+            if (checked) {
+              if (isSel && item.keys.includes(clean)) btn.classList.add('kw-correct');
+              else if (isSel && !item.keys.includes(clean)) btn.classList.add('kw-wrong');
+            } else if (isSel) {
+              btn.classList.add('selected');
+            }
+            btn.textContent = rawWord;
+            btn.addEventListener('click', () => {
+              const cur = Array.isArray(ans[item.id]) ? [...ans[item.id]] : [];
+              const pos = cur.map(w => w.toLowerCase()).indexOf(clean);
+              if (pos >= 0) {
+                cur.splice(pos, 1);
+              } else {
+                if (cur.length >= item.count) {
+                  showToast(`Select exactly ${item.count} key words for Q${item.id}. Tap a selected word to remove it.`);
+                  return;
+                }
+                cur.push(clean);
+              }
+              ans[item.id] = cur;
+              saveState();
+              renderView();
+            });
+            line.appendChild(btn);
+          });
+          qEl.appendChild(line);
+
+          if (checked) {
+            const fb = document.createElement('div');
+            fb.className = 'q-feedback ' + (ok ? 'ok' : 'bad');
+            fb.textContent = ok ? '✓ All key words identified!' : `✗ Target key words: ${item.keys.join(', ')}`;
+            qEl.appendChild(fb);
+          }
+
+          list.appendChild(qEl);
+        });
+
+        card.appendChild(list);
+        card.appendChild(buildActionBar('ex6', () => {
+          let earned = 0;
+          EX6_DATA.forEach(item => {
+            const picked = (ans[item.id] || []).map(w => w.toLowerCase());
+            if (picked.length === item.keys.length && item.keys.every(k => picked.includes(k))) earned++;
+          });
+          state.checked.ex6 = true;
+          state.scores.ex6 = { earned, total: 7 };
+          saveState();
+          updateHeaderUI();
+          renderView();
+          showToast(`Exercise 6: ${earned} / 7`);
+        }));
+        container.appendChild(card);
+      }
+
+      function renderEx7(container) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="ex-header">
+            <div>
+              <span class="ex-badge">Unit 1 • Exercise 7</span>
+              <h2 class="ex-title">Predicting Word Form & Grammar</h2>
+              <p class="ex-desc">Use the words in bold to choose the grammatically correct answer type. (Focus on language, not the reading passage.)</p>
+            </div>
+          </div>
+          <div class="tip-box">
+            <strong>Example:</strong> <em>How do advertisers say you feel after finishing sugary drinks?</em><br/>
+            ✗ energise (verb) &nbsp;|&nbsp; ✗ energy (noun) &nbsp;|&nbsp; <strong>✓ energetic (adjective)</strong> — describes how people feel.
+          </div>
+        `;
+
+        const list = document.createElement('div');
+        list.className = 'q-list';
+        attachCopyGuard(list);
+
+        const ans = state.answers.ex7;
+        const checked = state.checked.ex7;
+
+        EX7_DATA.forEach(item => {
+          const chosen = ans[item.id];
+          const ok = checked && chosen === item.ans;
+          const bad = checked && chosen !== item.ans;
+
+          const qEl = document.createElement('div');
+          qEl.className = 'q-item' + (ok ? ' correct' : bad ? ' incorrect' : '');
+          qEl.innerHTML = `<div class="q-text"><span class="q-num">${item.id}</span>${item.html}</div>`;
+
+          const row = document.createElement('div');
+          row.className = 'option-row';
+          item.opts.forEach(opt => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'opt-btn' + (chosen === opt ? ' selected' : '');
+            b.textContent = opt;
+            b.addEventListener('click', () => {
+              ans[item.id] = opt;
+              saveState();
+              renderView();
+            });
+            row.appendChild(b);
+          });
+          qEl.appendChild(row);
+
+          if (checked) {
+            const fb = document.createElement('div');
+            fb.className = 'q-feedback ' + (ok ? 'ok' : 'bad');
+            fb.textContent = ok ? '✓ Correct!' : `✗ Correct answer: ${item.ans}`;
+            qEl.appendChild(fb);
+          }
+
+          list.appendChild(qEl);
+        });
+
+        card.appendChild(list);
+        card.appendChild(buildActionBar('ex7', () => {
+          let earned = 0;
+          EX7_DATA.forEach(i => { if (ans[i.id] === i.ans) earned++; });
+          state.checked.ex7 = true;
+          state.scores.ex7 = { earned, total: 6 };
+          saveState();
+          updateHeaderUI();
+          renderView();
+          showToast(`Exercise 7: ${earned} / 6`);
+        }));
+        container.appendChild(card);
+      }
+
+      function renderEx9(container) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="ex-header">
+            <div>
+              <span class="ex-badge">Unit 1 • Exercise 9 • IELTS Exam Task</span>
+              <h2 class="ex-title">Short-Answer Questions</h2>
+              <p class="ex-desc">Answer the questions below. Choose <strong>ONE WORD OR A NUMBER</strong> from the passage for each answer.</p>
+            </div>
+          </div>
+        `;
+
+        const split = document.createElement('div');
+        split.className = 'split-layout';
+        split.appendChild(buildPassagePanel('ex9', true));
+
+        const rightCol = document.createElement('div');
+
+        // Flag Summary & Optional 10-Min Exam Timer Bar
+        const bar = document.createElement('div');
+        bar.className = 'ex9-bar';
+
+        const flagWrap = document.createElement('div');
+        flagWrap.className = 'toolbar-group';
+        const flags = (state.ex9Flags || []).slice().sort((a, b) => a - b);
+        if (flags.length === 0) {
+          flagWrap.innerHTML = '<span style="font-weight:700; color:var(--text-muted);">🚩 Flagged: None</span>';
+        } else {
+          flagWrap.innerHTML = '<span style="font-weight:700;">🚩 Flagged:</span>';
+          flags.forEach(qId => {
+            const fp = document.createElement('button');
+            fp.type = 'button';
+            fp.className = 'flag-pill';
+            fp.textContent = `Q${qId}`;
+            fp.addEventListener('click', () => {
+              const el = document.getElementById(`ex9-q-${qId}`);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            flagWrap.appendChild(fp);
+          });
+        }
+
+        const timerWrap = document.createElement('div');
+        timerWrap.className = 'toolbar-group';
+
+        const toggleT = document.createElement('button');
+        toggleT.type = 'button';
+        toggleT.className = 'tool-btn' + (ex9Timer.enabled ? ' active' : '');
+        toggleT.textContent = ex9Timer.enabled ? '⏱️ 10m Timer: ON' : '⏱️ 10m Exam Timer';
+        toggleT.addEventListener('click', () => {
+          ex9Timer.enabled = !ex9Timer.enabled;
+          if (!ex9Timer.enabled) stopEx9Timer();
+          renderView();
+        });
+        timerWrap.appendChild(toggleT);
+
+        if (ex9Timer.enabled) {
+          const disp = document.createElement('span');
+          disp.className = 'timer-pill';
+          disp.id = 'ex9TimerDisp';
+          disp.textContent = formatMMSS(ex9Timer.sec);
+
+          const pBtn = document.createElement('button');
+          pBtn.type = 'button';
+          pBtn.className = 'tool-btn';
+          pBtn.textContent = ex9Timer.running ? '⏸ Pause' : '▶ Start';
+          pBtn.addEventListener('click', () => {
+            if (ex9Timer.running) {
+              stopEx9Timer();
+            } else {
+              if (ex9Timer.sec <= 0) ex9Timer.sec = 600;
+              ex9Timer.running = true;
+              ex9Timer.id = setInterval(() => {
+                ex9Timer.sec--;
+                const d = document.getElementById('ex9TimerDisp');
+                if (d) d.textContent = formatMMSS(ex9Timer.sec);
+                if (ex9Timer.sec <= 0) {
+                  stopEx9Timer();
+                  showToast('⏱️ 10-minute Exam Timer finished!');
+                  renderView();
+                }
+              }, 1000);
+            }
+            renderView();
+          });
+
+          const rBtn = document.createElement('button');
+          rBtn.type = 'button';
+          rBtn.className = 'tool-btn';
+          rBtn.textContent = '↺';
+          rBtn.addEventListener('click', () => {
+            stopEx9Timer();
+            ex9Timer.sec = 600;
+            renderView();
+          });
+
+          timerWrap.append(disp, pBtn, rBtn);
+        }
+
+        bar.append(flagWrap, timerWrap);
+        rightCol.appendChild(bar);
+
+        const list = document.createElement('div');
+        list.className = 'q-list';
+        attachCopyGuard(list);
+
+        const ans = state.answers.ex9;
+        const checked = state.checked.ex9;
+
+        EX9_DATA.forEach(item => {
+          const raw = ans[item.id] || '';
+          const norm = raw.trim().toLowerCase();
+          const ok = checked && item.accepted.includes(norm);
+          const bad = checked && !ok;
+          const isFlagged = (state.ex9Flags || []).includes(item.id);
+          const hLevel = ex9HintLevel[item.id] || 0;
+
+          const qEl = document.createElement('div');
+          qEl.className = 'q-item' + (ok ? ' correct' : bad ? ' incorrect' : '');
+          qEl.id = `ex9-q-${item.id}`;
+
+          const top = document.createElement('div');
+          top.className = 'q-top';
+          top.innerHTML = `<div class="q-text"><span class="q-num">${item.id}</span>${item.q}</div>`;
+
+          const fBtn = document.createElement('button');
+          fBtn.type = 'button';
+          fBtn.className = 'flag-btn' + (isFlagged ? ' flagged' : '');
+          fBtn.textContent = isFlagged ? '🚩 Flagged' : '🏳️ Flag';
+          fBtn.addEventListener('click', () => {
+            const arr = state.ex9Flags || [];
+            const pos = arr.indexOf(item.id);
+            if (pos >= 0) arr.splice(pos, 1);
+            else arr.push(item.id);
+            state.ex9Flags = arr;
+            saveState();
+            renderView();
+          });
+          top.appendChild(fBtn);
+          qEl.appendChild(top);
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'short-input';
+          inp.placeholder = 'ONE WORD OR A NUMBER...';
+          inp.value = raw;
+          inp.addEventListener('input', (e) => {
+            ans[item.id] = e.target.value;
+            saveState();
+            const words = e.target.value.trim().split(/\s+/).filter(Boolean);
+            warn.classList.toggle('hidden', words.length <= 1);
+          });
+          qEl.appendChild(inp);
+
+          const warn = document.createElement('div');
+          warn.className = 'word-warn' + (raw.trim().split(/\s+/).filter(Boolean).length > 1 ? '' : ' hidden');
+          warn.textContent = '⚠️ Word limit exceeded! Write ONE WORD OR A NUMBER only.';
+          qEl.appendChild(warn);
+
+          // Progressive 2-Step Hints (before or while practicing)
+          if (!checked) {
+            const hintRow = document.createElement('div');
+            hintRow.style.marginTop = '0.5rem';
+            if (hLevel < 2) {
+              const hBtn = document.createElement('button');
+              hBtn.type = 'button';
+              hBtn.className = 'tool-btn';
+              hBtn.textContent = hLevel === 0 ? '💡 Hint 1 (Paragraph)' : '💡 Hint 2 (Grammar Clue)';
+              hBtn.addEventListener('click', () => {
+                const nextLvl = hLevel + 1;
+                ex9HintLevel[item.id] = nextLvl;
+                const key = `q${item.id}-h${nextLvl}`;
+                state.hintsOpened = state.hintsOpened || [];
+                if (!state.hintsOpened.includes(key)) {
+                  state.hintsOpened.push(key);
+                  saveState();
+                }
+                renderView();
+              });
+              hintRow.appendChild(hBtn);
+            }
+            if (hLevel >= 1) {
+              const h1 = document.createElement('div');
+              h1.className = 'hint-box';
+              h1.textContent = `💡 Hint 1: ${item.hint1}`;
+              hintRow.appendChild(h1);
+            }
+            if (hLevel >= 2) {
+              const h2 = document.createElement('div');
+              h2.className = 'hint-box';
+              h2.textContent = `💡 Hint 2: ${item.hint2}`;
+              hintRow.appendChild(h2);
+            }
+            qEl.appendChild(hintRow);
+          }
+
+          // Post-Check Feedback + Locate Evidence + Paraphrase Linker
+          if (checked) {
+            const fb = document.createElement('div');
+            fb.className = 'q-feedback ' + (ok ? 'ok' : 'bad');
+            fb.innerHTML = `<span>${ok ? '✓ Correct!' : `✗ Correct answer: ${item.display}`}</span>`;
+
+            const pBadge = document.createElement('div');
+            pBadge.className = 'paraphrase-badge';
+            pBadge.textContent = `🔗 Paraphrase: ${item.paraphrase}`;
+            fb.appendChild(pBadge);
+
+            const locBtn = document.createElement('button');
+            locBtn.type = 'button';
+            locBtn.className = 'tool-btn';
+            locBtn.style.alignSelf = 'flex-start';
+            locBtn.style.marginTop = '0.25rem';
+            locBtn.textContent = '🔍 Locate Evidence in Passage';
+            locBtn.addEventListener('click', () => {
+              const targets = document.querySelectorAll(`.passage-sent[data-sid="${item.evidenceId}"]`);
+              targets.forEach(t => {
+                t.classList.remove('evidence-flash');
+                void t.offsetWidth;
+                t.classList.add('evidence-flash');
+                t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              });
+              showToast(`Highlighted evidence for Q${item.id}.`);
+            });
+            fb.appendChild(locBtn);
+
+            qEl.appendChild(fb);
+          }
+
+          list.appendChild(qEl);
+        });
+
+        rightCol.appendChild(list);
+        split.appendChild(rightCol);
+        card.appendChild(split);
+
+        card.appendChild(buildActionBar('ex9', () => {
+          let earned = 0;
+          EX9_DATA.forEach(i => {
+            const v = (ans[i.id] || '').trim().toLowerCase();
+            if (i.accepted.includes(v)) earned++;
+          });
+          state.checked.ex9 = true;
+          state.scores.ex9 = { earned, total: 7 };
+          saveState();
+          updateHeaderUI();
+          renderView();
+          showToast(`Exercise 9: ${earned} / 7`);
+        }));
+        container.appendChild(card);
+      }
+
+      /* ======================================================================
+         9. RESULTS SCREEN & RETRY ONLY MISTAKES
+         ====================================================================== */
+      function retryOnlyMistakes() {
+        let firstMistakeEx = null;
+
+        const clearWrong = (exId, items, checkFn) => {
+          if (!state.checked[exId]) return;
+          const ans = state.answers[exId];
+          let hadWrong = false;
+          items.forEach(item => {
+            if (item.example) return;
+            if (!checkFn(item, ans[item.id])) {
+              delete ans[item.id];
+              hadWrong = true;
+            }
+          });
+          if (hadWrong) {
+            state.checked[exId] = false;
+            delete state.scores[exId];
+            if (!firstMistakeEx) firstMistakeEx = exId;
+          }
+        };
+
+        clearWrong('ex1', EX1_DATA, (i, v) => v === i.ans);
+        clearWrong('ex2', EX2_DATA, (i, v) => v === i.ans);
+        clearWrong('ex3', EX3_DATA, (i, v) => v === i.ans);
+        clearWrong('ex4', EX4_DATA, (i, v) => v === i.ans);
+        clearWrong('ex5', EX5_DATA, (i, v) => v === i.ans);
+        clearWrong('ex6', EX6_DATA, (i, v) => {
+          const p = (v || []).map(w => w.toLowerCase());
+          return p.length === i.keys.length && i.keys.every(k => p.includes(k));
+        });
+        clearWrong('ex7', EX7_DATA, (i, v) => v === i.ans);
+        clearWrong('ex8', EX8_DATA, (i, v) => v === i.ans);
+        clearWrong('ex9', EX9_DATA, (i, v) => i.accepted.includes((v || '').trim().toLowerCase()));
+        clearWrong('ex10', EX10_DATA, (i, v) => v === i.ans);
+
+        saveState();
+        if (firstMistakeEx) {
+          showToast('🎯 Cleared only wrong answers! Correct answers are saved.');
+          navigateTo(firstMistakeEx);
+        } else {
+          showToast('🎉 No mistakes found to retry!');
+        }
+      }
+
+      function renderResults(container) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        let earnedTotal = 0;
+        let possibleTotal = 0;
+        let completed = 0;
+        let hasMistakes = false;
+
+        EXERCISES_META.forEach(m => {
+          possibleTotal += m.total;
+          if (state.checked[m.id] && state.scores[m.id]) {
+            earnedTotal += state.scores[m.id].earned;
+            completed++;
+            if (state.scores[m.id].earned < m.total) hasMistakes = true;
+          }
+        });
+
+        const pct = possibleTotal > 0 ? Math.round((earnedTotal / possibleTotal) * 100) : 0;
+        const mins = Math.max(1, Math.round((state.elapsedSeconds || 0) / 60));
+        const hints = (state.hintsOpened || []).length;
+        const student = state.studentName.trim() || 'Student';
+
+        card.innerHTML = `
+          <div class="results-hero">
+            <div>
+              <h2>Unit 1 Reading • Score Report</h2>
+              <p><strong>Student:</strong> ${escapeHtml(student)} &nbsp;|&nbsp; <strong>Completed:</strong> ${completed} / 10 Exercises</p>
+              <p>⏱️ Time: ${mins}m &nbsp;|&nbsp; 💡 Hints used: ${hints}</p>
+            </div>
+            <div class="score-circle">
+              <div class="pct">${pct}%</div>
+              <div class="pts">${earnedTotal} / ${possibleTotal}</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Exercise</th>
+                  <th>Skill Focus</th>
+                  <th>Status</th>
+                  <th>Score</th>
+                  <th class="no-print">Open</th>
+                </tr>
+              </thead>
+              <tbody id="resTbody"></tbody>
+            </table>
+          </div>
+        `;
+
+        const tbody = card.querySelector('#resTbody');
+        EXERCISES_META.forEach(m => {
+          const done = state.checked[m.id] && state.scores[m.id];
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${m.short}</strong></td>
+            <td>${m.title}</td>
+            <td><span class="status-pill ${done ? 'done' : 'pending'}">${done ? 'Completed' : 'Not Checked'}</span></td>
+            <td><strong>${done ? `${state.scores[m.id].earned} / ${m.total}` : `— / ${m.total}`}</strong></td>
+            <td class="no-print"><button type="button" class="btn btn-secondary btn-sm">Open</button></td>
+          `;
+          tr.querySelector('button').addEventListener('click', () => navigateTo(m.id));
+          tbody.appendChild(tr);
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'ex-actions no-print';
+        actions.style.borderTop = 'none';
+        actions.style.marginTop = '0';
+
+        const grp = document.createElement('div');
+        grp.className = 'ex-actions-group';
+
+        if (hasMistakes) {
+          const rmBtn = document.createElement('button');
+          rmBtn.type = 'button';
+          rmBtn.className = 'btn btn-warning';
+          rmBtn.textContent = '🎯 Retry Only Mistakes';
+          rmBtn.addEventListener('click', retryOnlyMistakes);
+          grp.appendChild(rmBtn);
+        }
+
+        const vcBtn = document.createElement('button');
+        vcBtn.type = 'button';
+        vcBtn.className = 'btn btn-secondary';
+        vcBtn.textContent = '🃏 Review Unit 1 Vocabulary (14 Cards)';
+        vcBtn.addEventListener('click', openVocabModal);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-primary';
+        copyBtn.textContent = '📋 Copy Score Report (Telegram)';
+        copyBtn.addEventListener('click', () => {
+          const lines = [
+            `📘 Mindset 1 – Unit 1 Reading Score Report`,
+            `👤 Student: ${student}`,
+            `📊 Score: ${earnedTotal} / ${possibleTotal} (${pct}%)`,
+            `✅ Completed: ${completed} / 10 Exercises`,
+            `⏱️ Time: ${mins}m | Hints used: ${hints}`,
+            `----------------------------------`
+          ];
+          EXERCISES_META.forEach(m => {
+            const d = state.checked[m.id] && state.scores[m.id];
+            lines.push(`${m.short} (${m.title}): ${d ? `${state.scores[m.id].earned}/${m.total}` : 'Not checked'}`);
+          });
+          lines.push(`----------------------------------`);
+          lines.push(`By Teacher Hassani-Nejad | @MohammadJavadH`);
+          copyToClipboard(lines.join('\n'));
+        });
+
+        const printBtn = document.createElement('button');
+        printBtn.type = 'button';
+        printBtn.className = 'btn btn-accent';
+        printBtn.textContent = '🖨️ Print / Save PDF';
+        printBtn.addEventListener('click', () => window.print());
+
+        grp.append(vcBtn, copyBtn, printBtn);
+        actions.appendChild(grp);
+        card.appendChild(actions);
+        container.appendChild(card);
+      }
+
+      /* ======================================================================
+         10. VIEW ROUTER, DRAWER & MODAL HANDLERS
+         ====================================================================== */
+      function renderView() {
+        const container = document.getElementById('mainContainer');
+        container.innerHTML = '';
+
+        switch (state.view) {
+          case 'ex1': renderEx1(container); break;
+          case 'ex2': renderEx2(container); break;
+          case 'ex3':
+            renderWordBankExercise(container, {
+              exId: 'ex3',
+              badge: 'Unit 1 • Exercise 3',
+              title: 'Match People with Definitions',
+              desc: 'Tap a role in the word bank, then tap the matching definition below.',
+              tip: '<strong>IELTS Tip:</strong> In IELTS Reading texts, information and opinions are often given by different groups of people.',
+              bank: EX3_BANK,
+              items: EX3_DATA
+            });
+            break;
+          case 'ex4':
+            renderWordBankExercise(container, {
+              exId: 'ex4',
+              badge: 'Unit 1 • Exercise 4',
+              title: 'Who Might Say This?',
+              desc: 'Match each person with the statement they might say.',
+              tip: '<strong>IELTS Tip:</strong> Identifying who is giving an opinion helps you locate and understand ideas accurately.',
+              bank: EX3_BANK,
+              items: EX4_DATA
+            });
+            break;
+          case 'ex5':
+            renderWordBankExercise(container, {
+              exId: 'ex5',
+              badge: 'Unit 1 • Exercise 5',
+              title: 'Synonyms & Paraphrasing',
+              desc: 'Match the words in bold with the phrases that have a similar meaning.',
+              tip: '<strong>IELTS Tip:</strong> Recognising synonyms (e.g., <em>ill / sick / unwell</em>) is essential for every IELTS Reading task.',
+              bank: EX5_BANK,
+              items: EX5_DATA
+            });
+            break;
+          case 'ex6': renderEx6(container); break;
+          case 'ex7': renderEx7(container); break;
+          case 'ex8':
+            renderWordBankExercise(container, {
+              exId: 'ex8',
+              badge: 'Unit 1 • Exercise 8',
+              title: 'Matching Question Phrases to Text Paraphrases',
+              desc: 'Match each phrase from the short-answer questions with its paraphrase from the reading passage. Item 1 is done as an example.',
+              tip: '<strong>IELTS Tip:</strong> Wording in questions is almost always paraphrased in the passage.',
+              bank: EX8_BANK,
+              items: EX8_DATA
+            });
+            break;
+          case 'ex9': renderEx9(container); break;
+          case 'ex10':
+            renderWordBankExercise(container, {
+              exId: 'ex10',
+              badge: 'Unit 1 • Exercise 10',
+              title: 'Unit 1 Reflection & Exam Tips',
+              desc: 'Complete the IELTS Reading advice using the phrases in the box.',
+              bank: EX10_BANK,
+              items: EX10_DATA,
+              isGapFill: true
+            });
+            break;
+          case 'results': renderResults(container); break;
+          default: renderEx1(container);
+        }
+      }
+
+      // Mobile Peek Drawer
+      function openPeekDrawer() {
+        const exId = state.view;
+        if (exId !== 'ex2' && exId !== 'ex9') return;
+        const body = document.getElementById('peekDrawerBody');
+        body.innerHTML = '';
+        body.appendChild(buildPassagePanel(exId, false));
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('peekDrawer').classList.add('open');
+      }
+
+      function closePeekDrawer() {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('peekDrawer').classList.remove('open');
+      }
+
+      // Flashcards Modal
+      function renderFlashcard() {
+        const card = flashcardDeck[flashcardIndex];
+        document.getElementById('fcCounter').textContent = `${flashcardIndex + 1} / ${flashcardDeck.length}`;
+        document.getElementById('fcWord').textContent = card.word;
+        document.getElementById('fcPos').textContent = card.pos;
+        document.getElementById('fcDef').textContent = card.def;
+        document.getElementById('fcInner').classList.remove('flipped');
+      }
+
+      function openVocabModal() {
+        flashcardIndex = 0;
+        renderFlashcard();
+        document.getElementById('vocabModal').classList.remove('hidden');
+      }
+
+      // Theme & Initial Bindings
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
+        document.getElementById('themeToggleBtn').textContent = state.darkMode ? '☀️ Light' : '🌙 Dark';
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      });
+
+      const nameInput = document.getElementById('studentNameInput');
+      nameInput.value = state.studentName || '';
+      nameInput.addEventListener('input', (e) => {
+        state.studentName = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('peekFab').addEventListener('click', openPeekDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closePeekDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closePeekDrawer);
+
+      document.getElementById('vpCloseBtn').addEventListener('click', hideVocabPopover);
+      document.getElementById('vpSpeakBtn').addEventListener('click', () => speakSingleWord(activePopWord));
+      document.addEventListener('click', (e) => {
+        const pop = document.getElementById('vocabPopover');
+        if (!pop.classList.contains('hidden') && !pop.contains(e.target) && !e.target.closest('.vocab-term')) {
+          hideVocabPopover();
+        }
+      });
+
+      document.getElementById('fcInner').addEventListener('click', (e) => {
+        if (e.target.closest('#fcSpeakBtn')) return;
+        document.getElementById('fcInner').classList.toggle('flipped');
+      });
+      document.getElementById('fcSpeakBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        speakSingleWord(flashcardDeck[flashcardIndex].word);
+      });
+      document.getElementById('fcPrevBtn').addEventListener('click', () => {
+        flashcardIndex = (flashcardIndex - 1 + flashcardDeck.length) % flashcardDeck.length;
+        renderFlashcard();
+      });
+      document.getElementById('fcNextBtn').addEventListener('click', () => {
+        flashcardIndex = (flashcardIndex + 1) % flashcardDeck.length;
+        renderFlashcard();
+      });
+      document.getElementById('fcCloseBtn').addEventListener('click', () => {
+        document.getElementById('vocabModal').classList.add('hidden');
+      });
+
+      // In-App Browser Detection
+      const ua = navigator.userAgent || '';
+      if (/Telegram|WhatsApp|Instagram|FBAN|FBAV|WebView|wv\)/i.test(ua) && !state.inAppDismissed) {
+        document.getElementById('inAppBanner').classList.remove('hidden');
+      }
+      document.getElementById('dismissInAppBtn').addEventListener('click', () => {
+        state.inAppDismissed = true;
+        saveState();
+        document.getElementById('inAppBanner').classList.add('hidden');
+      });
+
+      // Boot App
+      applyTheme();
+      updateHeaderUI();
+      renderView();
+    })();
+  </script>
+</body>
+</html>
