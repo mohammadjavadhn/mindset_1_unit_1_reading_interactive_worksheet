@@ -2,7 +2,7 @@
 
 An interactive, mobile-friendly, single-file HTML5 web application digitizing **Unit 1 (Reading): *"How our sweet tooth is hurting us"*** from *Mindset for IELTS Level 1*. Designed for self-paced student practice, classroom reinforcement, and IELTS Reading short-answer exam preparation.
 
-🌐 **Live Demo:** `https://mohammadjavadhn.github.io/<repo-name>/`
+🌐 **Live Demo:** `https://mohammadjavadhn.github.io/mindset_1_unit_1_reading_interactive_worksheet/`
 
 ---
 
